@@ -1,0 +1,65 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id               String            @id // Matches Supabase auth.users.id
+  email            String            @unique
+  name             String?
+  avatarUrl        String?
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  // Relations
+  workspaces       Workspace[]       @relation("WorkspaceOwner")
+  workspaceMembers WorkspaceMember[]
+}
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  
+  // Ownership relation (for the user who created it)
+  userId    String
+  user      User     @relation("WorkspaceOwner", fields: [userId], references: [id], onDelete: Cascade)
+
+  // Sub-relations
+  members   WorkspaceMember[]
+  documents Document[]
+  
+  createdAt DateTime @default(now())
+}
+
+model WorkspaceMember {
+  id          String   @id @default(uuid())
+  role        String   @default("EDITOR") // e.g., ADMIN, EDITOR, VIEWER
+  
+  // Relation back to User
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  // Relation back to Workspace
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  // Prevents a user from being added to the same workspace twice
+  @@unique([userId, workspaceId])
+}
+
+model Document {
+  id          String    @id @default(uuid())
+  title       String    @default("Untitled Document")
+  content     String?  
+  state       Bytes?    // <-- ADDED: Holds the raw Yjs binary data
+  
+  // Relation back to Workspace
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
