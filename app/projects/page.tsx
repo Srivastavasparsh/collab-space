@@ -1,44 +1,53 @@
 'use client'
 
-import { FolderGit2, ExternalLink, Cpu, ShoppingCart, Terminal, ShieldCheck } from 'lucide-react'
+import { FolderGit2, ExternalLink, Cpu, Bot, ShieldAlert, Terminal, BarChart3, ShieldCheck } from 'lucide-react'
 
 export default function ProjectsPage() {
     const projects = [
         {
-            title: "Local RAG Assistant",
-            tagline: "Retrieval-Augmented Generation Tool",
-            description: "A private, local-first RAG pipeline built to query internal documents securely using advanced vector search and LLM synthesis without leaking data externally.",
-            tech: ["Python", "LangChain", "Vector DB", "FastAPI"],
-            icon: <Cpu className="w-6 h-6 text-amber-400" />,
-            gridSpan: "col-span-1 md:col-span-2",
-            status: "Production Ready"
-        },
-        {
-            title: "SmartBank Microservices",
-            tagline: "Distributed AI-Enabled Banking Architecture",
-            description: "A microservices-based backend system designed for high-throughput financial transactions, service discovery, and secure asynchronous messaging.",
-            tech: ["Java", "Spring Boot", "Docker", "Microservices"],
-            icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />,
-            gridSpan: "col-span-1",
-            status: "Architectural Focus"
-        },
-        {
-            title: "Smartcart-AI",
-            tagline: "Intelligent iOS Grocery Shopping Ecosystem",
-            description: "A native-feel iOS application featuring real-time collaborative cart management, smart recommendations, and secure Firebase authentication.",
-            tech: ["Swift", "iOS", "Firebase", "Node.js"],
-            icon: <ShoppingCart className="w-6 h-6 text-blue-400" />,
-            gridSpan: "col-span-1 md:col-span-1",
-            status: "Mobile / Fullstack"
-        },
-        {
-            title: "AI Document Editor & Workspace",
-            tagline: "Real-time Collaborative Copilot",
-            description: "The very application you are looking at—combining Yjs WebSockets for multiplayer editing with streaming Google Gemini intelligence.",
-            tech: ["Next.js 15", "TypeScript", "Tailwind v4", "Gemini API", "Yjs"],
-            icon: <Terminal className="w-6 h-6 text-purple-400" />,
+            title: "Sparsh-CoPilot",
+            tagline: "Real-time AI Document & Workspace Engine",
+            description: "The primary engine powering this portfolio—combining Yjs WebSockets for multiplayer collaborative editing with streaming Gemini intelligence and Supabase persistence.",
+            tech: ["Next.js", "TypeScript", "Tailwind v4", "Gemini API", "Yjs WebSockets"],
+            icon: <Terminal className="w-6 h-6 text-amber-400" />,
             gridSpan: "col-span-1 md:col-span-2",
             status: "Live System"
+        },
+        {
+            title: "SmartBank Microservices & AI Worker",
+            tagline: "Distributed Banking Architecture",
+            description: "A microservices-based financial transaction system featuring an independent Python-based background worker handling fraud detection and async service communication.",
+            tech: ["Java", "Spring Boot", "Python", "Docker", "Microservices"],
+            icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />,
+            gridSpan: "col-span-1",
+            status: "Backend Architecture"
+        },
+        {
+            title: "AI Bug Detector",
+            tagline: "Automated Static Analysis & Patch Generator",
+            description: "An intelligent diagnostic tool that scans source code repositories, detects performance bottlenecks and vulnerabilities, and automatically suggests production-ready patches.",
+            tech: ["Python", "AST Parsing", "LLMs", "FastAPI"],
+            icon: <ShieldAlert className="w-6 h-6 text-rose-400" />,
+            gridSpan: "col-span-1",
+            status: "Advanced AI"
+        },
+        {
+            title: "AI Mock Interviewer",
+            tagline: "Interactive Technical & Behavioral Coach",
+            description: "A dynamic simulation platform that conducts real-time voice and text mock interviews, analyzes candidate responses, and provides structured evaluation matrices.",
+            tech: ["React", "Node.js", "OpenAI / Gemini", "WebSpeech API"],
+            icon: <Bot className="w-6 h-6 text-purple-400" />,
+            gridSpan: "col-span-1 md:col-span-2",
+            status: "Interactive Platform"
+        },
+        {
+            title: "Autonomous Financial Analyst",
+            tagline: "Market Research & Data Agent",
+            description: "An autonomous agentic system built to aggregate financial feeds, parse quarterly earnings reports, and synthesize investment risk insights using RAG pipelines.",
+            tech: ["Python", "LangChain", "Vector DB", "Financial APIs"],
+            icon: <BarChart3 className="w-6 h-6 text-blue-400" />,
+            gridSpan: "col-span-1 md:col-span-3",
+            status: "Agentic Architecture"
         }
     ]
 
@@ -53,7 +62,7 @@ export default function ProjectsPage() {
                     </div>
                     <h1 className="text-3xl font-bold tracking-tight text-zinc-100">Featured Systems & Projects</h1>
                     <p className="text-zinc-400 mt-2 max-w-2xl">
-                        A curated showcase of production-grade architectures, localized RAG pipelines, distributed microservices, and modern client applications.
+                        A curated showcase of distributed microservices architectures, autonomous financial agents, real-time developer tooling, and localized RAG pipelines.
                     </p>
                 </div>
             </div>
@@ -92,7 +101,7 @@ export default function ProjectsPage() {
                             <div className="mt-8 pt-4 border-t border-zinc-800/80 flex items-center justify-between">
                                 <div className="flex flex-wrap gap-1.5">
                                     {project.tech.map((t, tIdx) => (
-                                        <span key={tIdx} className="text-xs px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800/60">
+                                        <span key={tIdx} className="text-xs px-2.5 py-1 rounded-md bg-zinc-900 text-zinc-300 border border-zinc-800">
                                             {t}
                                         </span>
                                     ))}

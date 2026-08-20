@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import CommandPalette from './CommandPalette'
 import { useEditor, EditorContent } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit'
 import Placeholder from '@tiptap/extension-placeholder'
@@ -43,6 +44,7 @@ function EditorCore({ ydoc, provider }: { ydoc: Y.Doc, provider: WebsocketProvid
 
   return (
     <div className="flex flex-col h-full bg-zinc-900 text-zinc-100">
+      <CommandPalette editor={editor} /> {/* <--- ADD THIS LINE */}
       {/* 1. Top Header Area */}
       <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800 bg-zinc-950/50">
         <div className="flex items-center gap-4 text-sm text-zinc-400">
