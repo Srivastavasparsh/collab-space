@@ -2,8 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { FolderGit2, Briefcase, FileText, Sparkles, TerminalSquare, Layers } from 'lucide-react'
-
+import { FolderGit2, Briefcase, FileText, Sparkles, TerminalSquare, Layers, Layout } from 'lucide-react'
 export default function Sidebar() {
     const pathname = usePathname()
 
@@ -35,12 +34,24 @@ export default function Sidebar() {
                         <Link
                             href="/workspace/71841a05-c118-4de1-8199-1cda11959a70"
                             className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-all duration-200 ${isActive('/workspace') || pathname.includes('/workspace')
-                                    ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm'
-                                    : 'hover:bg-zinc-900 text-zinc-400 hover:text-zinc-100'
+                                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm'
+                                : 'hover:bg-zinc-900 text-zinc-400 hover:text-zinc-100'
                                 }`}
                         >
                             <FileText className="w-4 h-4" />
                             AI Document Editor
+                        </Link>
+
+                        {/* NEW KANBAN BOARD LINK ADDED HERE */}
+                        <Link
+                            href="/board"
+                            className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-all duration-200 ${isActive('/board')
+                                ? 'bg-amber-500/10 text-amber-400 border border-amber-500/20 shadow-sm'
+                                : 'hover:bg-zinc-900 text-zinc-400 hover:text-zinc-100'
+                                }`}
+                        >
+                            <Layout className="w-4 h-4" />
+                            AI Task Board
                         </Link>
                     </div>
                 </div>
@@ -55,8 +66,8 @@ export default function Sidebar() {
                         <Link
                             href="/projects"
                             className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-all duration-200 ${isActive('/projects')
-                                    ? 'bg-zinc-900 text-zinc-100 border border-zinc-800'
-                                    : 'hover:bg-zinc-900/60 text-zinc-400 hover:text-zinc-100'
+                                ? 'bg-zinc-900 text-zinc-100 border border-zinc-800'
+                                : 'hover:bg-zinc-900/60 text-zinc-400 hover:text-zinc-100'
                                 }`}
                         >
                             <FolderGit2 className="w-4 h-4 text-amber-400" />
@@ -81,8 +92,8 @@ export default function Sidebar() {
                         <Link
                             href="/experience"
                             className={`flex items-center gap-3 px-3 py-2 rounded-xl font-medium transition-all duration-200 ${isActive('/experience')
-                                    ? 'bg-zinc-900 text-zinc-100 border border-zinc-800'
-                                    : 'hover:bg-zinc-900/60 text-zinc-400 hover:text-zinc-100'
+                                ? 'bg-zinc-900 text-zinc-100 border border-zinc-800'
+                                : 'hover:bg-zinc-900/60 text-zinc-400 hover:text-zinc-100'
                                 }`}
                         >
                             <Briefcase className="w-4 h-4 text-emerald-400" />

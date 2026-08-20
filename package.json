@@ -11,6 +11,7 @@
   "dependencies": {
     "@ai-sdk/google": "^4.0.45",
     "@base-ui/react": "^1.7.0",
+    "@hello-pangea/dnd": "^18.0.1",
     "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@supabase-labs/y-supabase": "^0.1.0",
