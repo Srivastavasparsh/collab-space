@@ -114,7 +114,7 @@ export default async function DashboardPage() {
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                {workspaces.map((workspace) => (
+                {workspaces.map((workspace: any) => (
                   <Link
                     href={`/workspace/${workspace.id}`}
                     key={workspace.id}
