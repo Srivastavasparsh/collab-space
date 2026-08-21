@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Collab-Space
 
-## Getting Started
+**🟢 Live Demo:** [collab-space-eight.vercel.app](https://collab-space-eight.vercel.app)
 
-First, run the development server:
+![Collab-Space Screenshot](./public/screenshot.png) 
+*(Note: Replace the path above with the actual file path of your screenshot)*
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+**Collab-Space** is a high-performance, AI-powered collaborative workspace built for real-time document editing, seamless team synchronization, and intelligent content generation.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## ✨ Core Features
+*   **Real-Time Multiplayer Editing:** Sub-millisecond latency document syncing powered by TipTap and Yjs.
+*   **Generative AI Integration:** Embedded AI assistants utilizing the Google AI SDK to draft, edit, and expand content directly within the canvas.
+*   **Robust State Management:** Complex UI state and real-time cursors handled efficiently across distributed clients.
+*   **Secure Data Architecture:** Reliable database modeling and data persistence utilizing Prisma and PostgreSQL via Supabase.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠 Technical Stack
+*   **Frontend Ecosystem:** Next.js 16 (App Router), React, Tailwind CSS, shadcn/ui.
+*   **Backend & Database:** Prisma ORM, Supabase (PostgreSQL).
+*   **Editor & Real-Time:** TipTap, Yjs, Y-TipTap.
+*   **Artificial Intelligence:** Google AI SDK.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🚀 Local Setup & Installation
 
-## Learn More
+To run this project on your local machine, follow these steps:
 
-To learn more about Next.js, take a look at the following resources:
+**1. Clone the repository**
+`git clone https://github.com/Srivastavasparsh/collab-space.git`
+`cd collab-space`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+**2. Install dependencies**
+`npm install`
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+**3. Configure Environment Variables**
+Create a `.env.local` file in the root directory and add your unique keys for Supabase, your database URL, and the Gemini API.
 
-## Deploy on Vercel
+**4. Setup the Database**
+`npx prisma generate`
+`npx prisma db push`
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+**5. Start the development server**
+`npm run dev`
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 👨‍💻 About the Author
+Developed by Sparsh Srivastava. This collaborative workspace is part of a broader technical portfolio focusing on advanced web and AI applications, including:
+*   **Local Rag AI researcher:** A retrieval-augmented generation application.
+*   **SmartBank:** A microservices-based AI application.
+*   **Smartcart-AI:** An iOS application featuring secure Firebase authentication.
