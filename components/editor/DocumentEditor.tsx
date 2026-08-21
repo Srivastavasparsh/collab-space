@@ -123,7 +123,7 @@ export default function DocumentEditor({ documentId }: { documentId: string }) {
           headers: {
             'Content-Type': 'application/octet-stream',
           },
-          body: yourDataVariable as any,
+          body: fullDocumentState as any,
         })
       } catch (error) {
         console.error("Failed to save document:", error)
