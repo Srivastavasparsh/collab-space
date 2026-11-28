@@ -1,47 +1,47 @@
-# Collab-Space
+# Collab-Space — Multi-Agent Collaborative Workspace
 
-**🟢 Live Demo:** [collab-space-eight.vercel.app](https://collab-space-eight.vercel.app)
+**Live Demo:** [collab-space-eight.vercel.app](https://collab-space-eight.vercel.app)
 
-![Collab-Space Screenshot](./public/screenshot.png) 
-*(Note: Replace the path above with the actual file path of your screenshot)*
+A real-time collaborative document editor and autonomous task board where specialized AI agents co-edit technical specs alongside humans over CRDTs and sync extracted engineering milestones to a Kanban board.
 
-**Collab-Space** is a high-performance, AI-powered collaborative workspace built for real-time document editing, seamless team synchronization, and intelligent content generation.
+## Demo
+<!-- Drag and drop collab-space-demo.mp4 here in the GitHub web editor -->
 
-## ✨ Core Features
-*   **Real-Time Multiplayer Editing:** Sub-millisecond latency document syncing powered by TipTap and Yjs.
-*   **Generative AI Integration:** Embedded AI assistants utilizing the Google AI SDK to draft, edit, and expand content directly within the canvas.
-*   **Robust State Management:** Complex UI state and real-time cursors handled efficiently across distributed clients.
-*   **Secure Data Architecture:** Reliable database modeling and data persistence utilizing Prisma and PostgreSQL via Supabase.
+## Architecture
 
-## 🛠 Technical Stack
-*   **Frontend Ecosystem:** Next.js 16 (App Router), React, Tailwind CSS, shadcn/ui.
-*   **Backend & Database:** Prisma ORM, Supabase (PostgreSQL).
-*   **Editor & Real-Time:** TipTap, Yjs, Y-TipTap.
-*   **Artificial Intelligence:** Google AI SDK.
+- **Collaborative Editor (`Next.js 16` + `Tiptap` + `Yjs`):** Conflict-free CRDT state synchronization over WebSockets with live presence indicators (`@architect (AI)` / human cursors) and debounced binary persistence to PostgreSQL.
+- **Multi-Agent Orchestration (`FastAPI` + `LangGraph` + `Gemini 2.5 Flash`):** Conditional state graph routing requests across three specialist nodes:
+  - `@architect` — Converts rough notes into system architecture, API contracts, and failure-mode mitigations.
+  - `@reviewer` — Audits live specs for race conditions, security gaps, and edge cases.
+  - `@editor` — Tightens technical prose and document structure.
+- **Human-in-the-Loop Guardrails:** Agent outputs are persisted to an `AgentSuggestion` audit table (`PENDING` / `ACCEPTED` / `REJECTED`) and rendered as inline review cards before committing into the shared CRDT document.
+- **Autonomous Doc-to-Board Watcher:** A debounced background watcher monitors document updates, flags specification ambiguities, and upserts high-level engineering tasks into PostgreSQL (`Task` table with composite `(workspaceId, dedupeKey)` idempotency) for the `/board` Kanban view.
 
-## 🚀 Local Setup & Installation
+## Tech Stack
 
-To run this project on your local machine, follow these steps:
+| Layer | Stack |
+| :--- | :--- |
+| Frontend & API Bridge | Next.js 16 (App Router), React, TypeScript, Tailwind CSS, Tiptap, `@hello-pangea/dnd` |
+| Real-Time Sync | Yjs CRDT, `y-websocket` |
+| Database & ORM | PostgreSQL (Supabase), Prisma 7 (`@prisma/adapter-pg`) |
+| Agent Service | Python, FastAPI, LangGraph, Pydantic, Google GenAI (`gemini-2.5-flash`) |
 
-**1. Clone the repository**
-`git clone https://github.com/Srivastavasparsh/collab-space.git`
-`cd collab-space`
+## Local Setup
 
-**2. Install dependencies**
-`npm install`
+### 1. Database & Next.js App
+```bash
+npm install
+npx prisma db push && npx prisma generate
+npm run dev
+```
 
-**3. Configure Environment Variables**
-Create a `.env.local` file in the root directory and add your unique keys for Supabase, your database URL, and the Gemini API.
+### 2. Python LangGraph Agent Service
+```bash
+cd agent-service
+python3 -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
+uvicorn main:app --reload --port 8000
+```
 
-**4. Setup the Database**
-`npx prisma generate`
-`npx prisma db push`
-
-**5. Start the development server**
-`npm run dev`
-
-## 👨‍💻 About the Author
-Developed by Sparsh Srivastava. This collaborative workspace is part of a broader technical portfolio focusing on advanced web and AI applications, including:
-*   **Local Rag AI researcher:** A retrieval-augmented generation application.
-*   **SmartBank:** A microservices-based AI application.
-*   **Smartcart-AI:** An iOS application featuring secure Firebase authentication.
+Configure `DATABASE_URL`, `DIRECT_URL`, and `GEMINI_API_KEY` in `.env` at the project root.
