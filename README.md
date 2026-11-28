@@ -5,6 +5,15 @@
 A real-time collaborative document editor and autonomous task board where specialized AI agents co-edit technical specs alongside humans over CRDTs and sync extracted engineering milestones to a Kanban board.
 
 ## Demo
+
+
+https://github.com/user-attachments/assets/009e14c4-7c1d-4578-9949-fd3bb50014f1
+
+
+
+
+
+
 <!-- Drag and drop collab-space-demo.mp4 here in the GitHub web editor -->
 
 ## Architecture
